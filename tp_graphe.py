@@ -32,7 +32,24 @@ print(g3ref == parse_graph("data/graph-3.csv"))
 
 print(parse_graph("data/graph.csv"))
 #il faut rajouter un bloc au début de la fonction pour faire en sorte que celle ci fonctionne aussi avec les fichiers jason . 
+# ce qui donnerait pour notre graphe témoin
+
+G = {
+    'a': {'b': 7, 'd': 9, 'c': 14},
+    'b': {'d': 10, 'e': 15},
+    'c': {'d': 2, 'f': 9},
+    'd': {'e': 11},
+    'e': {'f': 6},
+    'f' : {},
+}
 
 #EXO2:
 def number_vertices(graph):
-    pass
+    return (len((graph)))
+
+# pour vérifier: doit retourner True
+
+print (   number_vertices(G) == 6
+and number_vertices(g2ref) == 6
+and number_vertices(g3ref) == 7)
+
