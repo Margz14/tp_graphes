@@ -100,3 +100,30 @@ def reachables(graph, s):
 for vertex, expected_reachables in reach_reachables.items():
     print(f"en partant de {vertex} → {expected_reachables == reachables(reach_reachables, vertex)}")
 
+#DIJKSTRA
+import math
+
+10**6 < math.inf
+
+def dij(graph, a, b):
+    v=dict()
+    s=a
+    while reachables(graph,a) not in v :
+        edges=set()
+        for s1, dist1 in reachables(graph,s).items():
+            v.add(s1)
+            s=s1
+            for s2, dist2 in reachables(graph, s1).items():
+                if s2 not in edges :
+                    edges.add(dist2)
+        if not edges:
+            return ("impasse")
+        shortest_length = math.inf
+        shortest_vertex = None
+        for edge in edges:
+            shortest_length = min(shortest_length, edge)
+            
+        if shortest_vertex == b:
+            return shortest_length 
+
+
