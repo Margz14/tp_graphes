@@ -2,6 +2,15 @@
 #EXO1
 import json
 
+G = {
+    'a': {'b': 7, 'd': 9, 'c': 14},
+    'b': {'d': 10, 'e': 15},
+    'c': {'d': 2, 'f': 9},
+    'd': {'e': 11},
+    'e': {'f': 6},
+    'f' : {},
+}
+
 def parse_graph(name : str ):
     if name.endswith('.json'): 
         with open(filename,'r') as f:
@@ -30,18 +39,12 @@ print(parse_graph("data/graph-3.csv"))
 print(g3ref)
 print(g3ref == parse_graph("data/graph-3.csv"))
 
+parse_graph("data/graph.csv") == G
+
 print(parse_graph("data/graph.csv"))
 #il faut rajouter un bloc au début de la fonction pour faire en sorte que celle ci fonctionne aussi avec les fichiers jason . 
 # ce qui donnerait pour notre graphe témoin
 
-G = {
-    'a': {'b': 7, 'd': 9, 'c': 14},
-    'b': {'d': 10, 'e': 15},
-    'c': {'d': 2, 'f': 9},
-    'd': {'e': 11},
-    'e': {'f': 6},
-    'f' : {},
-}
 
 #EXO2:
 def number_vertices(graph):
@@ -69,7 +72,31 @@ reach_reachables = {'a': {'a', 'b', 'c', 'd', 'e', 'f'},
  'c': {'a', 'b', 'c', 'd', 'e', 'f'},
  'e': {'e', 'f'},
  'f': {'e', 'f'}}
-def reachables (graph):
-    return (graph.keys())
+
 for vertex, expected_reachables in reach_reachables.items():
     print(f"en partant de {vertex} → {expected_reachables}")
+
+#EXO3: 
+def reachables(graph, s):
+    if s not in graph:
+        return {}
+    else : 
+        avisiter=[s]
+        visites=set()
+        while len(avisiter)!= 0 :
+            for sommet in avisiter :
+                for key in graph[sommet]:
+                    if key not in visites : 
+                        visites.add(key)
+                    if key in avisiter:
+                        avisiter.remove(key)
+    return (visites)
+
+# pour le debug
+
+# pareil mais orienté test et pas debug
+# on teste le résultat sur chaque sommet
+
+for vertex, expected_reachables in reach_reachables.items():
+    print(f"en partant de {vertex} → {expected_reachables == reachables(reach_reachables, vertex)}")
+
