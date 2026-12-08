@@ -53,3 +53,23 @@ print (   number_vertices(G) == 6
 and number_vertices(g2ref) == 6
 and number_vertices(g3ref) == 7)
 
+#ATTEIGNABILITE
+# un graphe voisin de notre graphe témoin, mais avec des boucles
+# parce que sinon c'est pas drôle
+
+reach = parse_graph("data/reach.csv")
+
+
+with open("data/reach.json") as f:
+    reach = json.load(f)
+
+reach_reachables = {'a': {'a', 'b', 'c', 'd', 'e', 'f'},
+ 'b': {'a', 'b', 'c', 'd', 'e', 'f'},
+ 'd': {'a', 'b', 'c', 'd', 'e', 'f'},
+ 'c': {'a', 'b', 'c', 'd', 'e', 'f'},
+ 'e': {'e', 'f'},
+ 'f': {'e', 'f'}}
+def reachables (graph):
+    return (graph.keys())
+for vertex, expected_reachables in reach_reachables.items():
+    print(f"en partant de {vertex} → {expected_reachables}")
