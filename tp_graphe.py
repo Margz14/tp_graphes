@@ -134,3 +134,42 @@ def shortest_distance(graph, a, b):
 print(shortest_distance(G, 'a', 'f') == 23)
 print(shortest_distance(G, 'a', 'e') == 20)
 print(shortest_distance(G, 'c', 'b') is None)
+
+#SHORTEST PATH
+
+def shortest_path(graph, a, b ):
+    v={a:0}
+    dist ={sommet : float('inf') for sommet in graph}
+    dist[a]=0
+    avant={a: None }
+    while True  :
+        edges=set()
+        for s in v  :
+            for s1 in graph[s]:
+                if s1 not in v :
+                    edges.add((s,s1,graph[s][s1]))
+                    if graph[s][s1]+ dist[s] < dist[s1]:
+                        avant[s1]=s
+                    dist[s1]=min(dist[s1], graph[s][s1]+ dist[s])
+        if not edges:
+            return None
+        shortest_length = math.inf
+        shortest_vertex = None
+        for somment, voisin, longueur in edges:
+            if dist[voisin] < shortest_length :
+                shortest_length = dist[voisin]
+                shortest_vertex = voisin 
+        v[shortest_vertex]=shortest_length
+    
+        if shortest_vertex == b :
+            path=[]
+            s=b
+            while s != None :
+                path.append(s)
+                s=avant[s]
+            path.reverse()
+
+            return (shortest_length , path) 
+
+print(shortest_path(G, 'a', 'f') == (23,['a','c','f']))
+print(shortest_path(G, 'a', 'e') == (20,['a','d','e']))
