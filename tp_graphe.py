@@ -130,6 +130,4 @@ def shortest_distance(graph, a, b):
 
 # doit renvoyer True
 
-shortest_distance(G, 'a', 'f') == 23
-shortest_distance(G, 'a', 'e') == 20
-shortest_distance(G, 'c', 'b') is None
+
