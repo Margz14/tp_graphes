@@ -106,28 +106,29 @@ import math
 10**6 < math.inf
 
 def shortest_distance(graph, a, b):
-    v=dict()
+    v={a:0}
     dist ={sommet : float('inf') for sommet in graph}
     dist['a']=0
-    while len(v)< len(graph) :
+    while True  :
         edges=set()
-        for s in graph  :
-            for s1, dist1 in reachables(graph, s).items():
+        for s in v  :
+            for s1, dist1 in graph[s]:
                 if s1 not in v :
-                    edges.add(s1)
-                    v.add(s1)
+                    edges.add(s,s1,graph[s][s1])
                     dist[s1]=min(dist[s1], graph[s][s1]+ dist[s])
         if not edges:
-            return ("impasse")
+            return None
         shortest_length = math.inf
         shortest_vertex = None
-        for edge in edges:
-            shortest_length = min(shortest_length, dist[edge])
-            shortest_vertex = min(dist , key=dist.get)
+        for somment, voisin, longueur in edges:
+            if longueur < shortest_length :
+                shortest_length = longueur
+                shortest_vertex = voisin 
+        v[shortest_vertex]=shortest_length
 
         if shortest_vertex == b:
             return shortest_length 
 
-# doit renvoyer True
+
 
 
