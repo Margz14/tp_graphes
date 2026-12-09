@@ -107,22 +107,22 @@ import math
 
 def dij(graph, a, b):
     v=dict()
-    s=a
-    while reachables(graph,a) not in v :
+    dist ={sommet : float('inf') for sommet in graph}
+    dist['a']=0
+    while len(v)< len(graph) :
         edges=set()
-        for s1, dist1 in reachables(graph,s).items():
-            v.add(s1)
-            s=s1
-            for s2, dist2 in reachables(graph, s1).items():
-                if s2 not in edges :
-                    edges.add(dist2)
+        for s in graph and s not in v :
+            for s1, dist1 in reachables(graph, s).items():
+                if graph[s][s1] < dist[s] :
+                    edges.add(s)
         if not edges:
             return ("impasse")
         shortest_length = math.inf
         shortest_vertex = None
         for edge in edges:
-            shortest_length = min(shortest_length, edge)
-            
+            shortest_length = min(shortest_length, graph[edge])
+            shortest_vertex = 
+
         if shortest_vertex == b:
             return shortest_length 
 
