@@ -192,3 +192,12 @@ thrones = parse_graph("data/thrones.csv")
 # should be True
 
 print (number_vertices(thrones) == 107)
+
+# des plus courts chemins
+d, path = shortest_path(thrones, 'Eddard', 'Doran')
+print(d == 15 and len(path) == 4 and 'Catelyn' in path)
+
+d, path = shortest_path(thrones, 'Eddard', 'Margaery')
+print(d == 17 and set(path) == {'Eddard', 'Sansa', 'Renly', 'Margaery'})
+
+print(shortest_path(thrones, 'Margaery', 'Eddard') is None)
