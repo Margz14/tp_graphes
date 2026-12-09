@@ -113,8 +113,8 @@ def dij(graph, a, b):
         edges=set()
         for s in graph and s not in v :
             for s1, dist1 in reachables(graph, s).items():
-                if graph[s][s1] < dist[s] :
-                    edges.add(s)
+                if graph[s][s1] + dist[s] < dist[s1] :
+                    edges.add(s1)
         if not edges:
             return ("impasse")
         shortest_length = math.inf
