@@ -24,6 +24,8 @@ def parse_graph(name : str ):
                     d[l[0]]= {l[1]:int(l[2])}
                 else: 
                     d[l[0]][l[1]]=int(l[2])
+                if l[1] not in d : 
+                    d[l[1]]={}
     return d            
 
 
@@ -173,3 +175,20 @@ def shortest_path(graph, a, b ):
 
 print(shortest_path(G, 'a', 'f') == (23,['a','c','f']))
 print(shortest_path(G, 'a', 'e') == (20,['a','d','e']))
+
+# si nécessaire, installer requests avec 
+# $ pip install requests 
+
+import requests
+thrones_url = "https://raw.githubusercontent.com/pupimvictor/NetworkOfThrones/master/stormofswords.csv"
+get_request = requests.get(thrones_url)
+text_data = get_request.text
+
+# une fois que le fichier local est OK, on peut utiliser notre
+# code pour faire des calculs dans ce graphe
+
+thrones = parse_graph("data/thrones.csv")
+
+# should be True
+
+print (number_vertices(thrones) == 107)
